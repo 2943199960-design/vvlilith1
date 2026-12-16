@@ -85,14 +85,22 @@ body {
 @media (hover: hover) and (pointer: fine) {
   .ring .hit:hover,
   .ring .hit.hovered,
+  .ring button.hit.italic:hover,
+  .ring button.hit.italic.hovered,
   .ring .mail:hover {
     color: #000;
     font-family: "MiSans", sans-serif;
+    font-style: normal;
     font-size: 0.86em;
   }
 }
 
 .ring .italic {
+  font-style: italic;
+}
+
+.ring button.hit.italic {
+  font-family: "EB Garamond", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   font-style: italic;
 }
 
@@ -224,7 +232,6 @@ html.dragging .ring li {
   .ring button.hit.italic {
     font-family: "EB Garamond", Palatino, "Palatino Linotype", serif;
     font-style: italic;
-    font-synthesis: none;
   }
 
   .hint {
