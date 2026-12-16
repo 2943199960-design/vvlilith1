@@ -13,7 +13,7 @@ const cycle = [
     href: "bachelor.html",
     sync: "bachelor",
   },
-  { html: "2021年9月 – 2025年6月", italic: true, hint: "交互设计、UI设计、产品设计", href: "bachelor.html", sync: "bachelor" },
+  { html: "2021.09 – 2025.06", italic: true, hint: "交互设计、UI设计、产品设计", href: "bachelor.html", sync: "bachelor" },
   { html: "" },
   {
     html: "vivo 线上业务平台中心 / 视觉设计",
@@ -21,7 +21,7 @@ const cycle = [
     href: "vivo.html",
     sync: "vivo",
   },
-  { html: "2026年7月 – 2026年12月", italic: true, hint: "UX/UI、视觉设计、AI工作台设计", href: "vivo.html", sync: "vivo" },
+  { html: "2026.07 – 2026.12", italic: true, hint: "UX/UI、视觉设计、AI工作台设计", href: "vivo.html", sync: "vivo" },
   { html: "" },
   {
     html: "广州美术学院（硕士）/ 产品设计",
@@ -29,7 +29,7 @@ const cycle = [
     href: "graduate.html",
     sync: "master",
   },
-  { html: "2025年9月 – 2028年6月", italic: true, hint: "用户体验设计、交互设计、用户测试", href: "graduate.html", sync: "master" },
+  { html: "2025.09 – 2028.06", italic: true, hint: "用户体验设计、交互设计、用户测试", href: "graduate.html", sync: "master" },
   { html: "" },
   { html: "@" },
   { html: "" },
@@ -79,15 +79,18 @@ const cycle = [
 ];
 
 const ring = document.querySelector(".ring");
-const hint = document.querySelector(".hint");
 const stagger = 0.5;
 const duration = cycle.length * stagger * 3;
+const phone = window.matchMedia("(max-width: 430px)").matches;
+const phase = phone ? 0.3 : 0.28;
+const anchor = phone ? cycle.length + 43 : 0;
 
 for (let copy = 0; copy < 3; copy += 1) {
   cycle.forEach((item, index) => {
     const li = document.createElement("li");
     li.style.animationDuration = `${duration}s`;
-    li.style.animationDelay = `${-duration * 0.28 + (copy * cycle.length + index) * stagger}s`;
+    const slot = copy * cycle.length + index - anchor;
+    li.style.animationDelay = `${-duration * phase + slot * stagger}s`;
 
     if (!item.html) {
       ring.appendChild(li);
@@ -185,15 +188,12 @@ const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 ring.addEventListener("pointerover", (event) => {
   const hit = event.target.closest("[data-hint]");
   if (!hit || !canHover.matches) return;
-  hint.textContent = hit.dataset.hint;
-  hint.classList.add("show");
   paired(hit).forEach((node) => node.classList.add("hovered"));
 });
 
 ring.addEventListener("pointerout", (event) => {
   const hit = event.target.closest("[data-hint]");
   if (!hit || hit.contains(event.relatedTarget)) return;
-  hint.classList.remove("show");
   paired(hit).forEach((node) => node.classList.remove("hovered"));
 });
 
@@ -224,10 +224,6 @@ ring.addEventListener("click", (event) => {
   if (!hit || suppressClick) return;
   event.preventDefault();
   focusGroup(hit);
-  if (!canHover.matches) {
-    hint.textContent = hit.dataset.hint;
-    hint.classList.add("show");
-  }
   const href = hit.dataset.href;
   if (!href) return;
   window.setTimeout(() => {
