@@ -226,13 +226,19 @@ document.addEventListener(
 );
 
 ring.addEventListener("click", (event) => {
+  if (suppressClick) return;
   const hit = event.target.closest(".hit");
-  if (!hit || suppressClick) return;
-  event.preventDefault();
-  focusGroup(hit);
-  const href = hit.dataset.href;
-  if (!href) return;
-  window.setTimeout(() => {
-    window.location.href = href;
-  }, 220);
+  if (hit) {
+    event.preventDefault();
+    focusGroup(hit);
+    const href = hit.dataset.href;
+    if (!href) return;
+    window.setTimeout(() => {
+      window.location.href = href;
+    }, 220);
+    return;
+  }
+  if (phone && !event.target.closest("a")) {
+    window.location.href = "vivo.html";
+  }
 });
