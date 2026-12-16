@@ -117,6 +117,7 @@ for (let copy = 0; copy < 3; copy += 1) {
       button.innerHTML = `<span class="glyph">${text}</span>`;
       li.appendChild(button);
     } else {
+      li.className = "symbol";
       li.textContent = text;
     }
 
