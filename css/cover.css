@@ -193,10 +193,11 @@ html.dragging .ring li {
 
   body,
   .ring li,
+  .ring .glyph,
   .ring button.hit,
   .ring button.hit.italic,
   .ring .mail {
-    font-family: "Songti SC", "STSong", "Songti TC", "Noto Serif SC", serif;
+    font-family: "Songti SC", "STSong", "Songti TC", "Noto Serif SC", serif !important;
   }
 
   .ring {
@@ -218,15 +219,33 @@ html.dragging .ring li {
     font-style: italic;
   }
 
+  .ring .hit:hover:not(.focused):not(:active),
+  .ring .hit:hover:not(.focused):not(:active) .glyph,
+  .ring .mail:hover:not(:active),
+  .ring .mail:hover:not(:active) .glyph {
+    color: #36f;
+    font-family: "Songti SC", "STSong", "Songti TC", "Noto Serif SC", serif !important;
+    font-style: inherit;
+    font-size: inherit;
+  }
+
+  .ring button.hit.italic:hover:not(.focused):not(:active),
+  .ring button.hit.italic:hover:not(.focused):not(:active) .glyph {
+    font-style: italic;
+  }
+
   .ring .hit:active,
+  .ring .hit:active .glyph,
   .ring .hit.focused,
+  .ring .hit.focused .glyph,
   .ring button.hit:active,
   .ring button.hit.focused,
   .ring button.hit.italic:active,
   .ring button.hit.italic.focused,
-  .ring .mail:active {
+  .ring .mail:active,
+  .ring .mail:active .glyph {
     color: #000;
-    font-family: "MiSans", sans-serif;
+    font-family: "MiSans", sans-serif !important;
     font-style: normal;
     font-size: 0.86em;
   }

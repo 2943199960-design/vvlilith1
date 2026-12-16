@@ -104,7 +104,7 @@ for (let copy = 0; copy < 3; copy += 1) {
       const a = document.createElement("a");
       a.className = "mail";
       a.href = item.href;
-      a.textContent = text;
+      a.innerHTML = `<span class="glyph">${text}</span>`;
       li.appendChild(a);
     } else if (item.hint) {
       const button = document.createElement("button");
@@ -114,7 +114,7 @@ for (let copy = 0; copy < 3; copy += 1) {
       if (item.group) button.dataset.group = item.group;
       if (item.sync) button.dataset.sync = item.sync;
       if (item.href) button.dataset.href = item.href;
-      button.innerHTML = text;
+      button.innerHTML = `<span class="glyph">${text}</span>`;
       li.appendChild(button);
     } else {
       li.textContent = text;
