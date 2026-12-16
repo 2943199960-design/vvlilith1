@@ -186,6 +186,22 @@ html.dragging .ring li {
 }
 
 @media (max-width: 430px) {
+  @font-face {
+    font-family: "EB Garamond";
+    src: url("../fonts/EBGaramond-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "EB Garamond";
+    src: url("../fonts/EBGaramond-Italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
   html,
   body {
     overflow: hidden;
@@ -197,7 +213,7 @@ html.dragging .ring li {
   .ring button.hit,
   .ring button.hit.italic,
   .ring .mail {
-    font-family: "Songti SC", "STSong", "Songti TC", "Noto Serif SC", serif !important;
+    font-family: "EB Garamond", "Iowan Old Style", Palatino, "Palatino Linotype", "Songti SC", "STSong", "Songti TC", "Noto Serif SC", serif !important;
   }
 
   .ring {
@@ -224,7 +240,7 @@ html.dragging .ring li {
   .ring .mail:hover:not(:active),
   .ring .mail:hover:not(:active) .glyph {
     color: #36f;
-    font-family: "Songti SC", "STSong", "Songti TC", "Noto Serif SC", serif !important;
+    font-family: "EB Garamond", "Iowan Old Style", Palatino, "Palatino Linotype", "Songti SC", "STSong", "Songti TC", "Noto Serif SC", serif !important;
     font-style: inherit;
     font-size: inherit;
   }
@@ -245,9 +261,16 @@ html.dragging .ring li {
   .ring .mail:active,
   .ring .mail:active .glyph {
     color: #000;
-    font-family: "MiSans", sans-serif !important;
+    font-family: "EB Garamond", "Iowan Old Style", Palatino, "Palatino Linotype", "Songti SC", "STSong", "Songti TC", "Noto Serif SC", serif !important;
     font-style: normal;
     font-size: 0.86em;
+  }
+
+  .ring button.hit.italic:active,
+  .ring button.hit.italic:active .glyph,
+  .ring button.hit.italic.focused,
+  .ring button.hit.italic.focused .glyph {
+    font-style: italic;
   }
 
   .hint {
