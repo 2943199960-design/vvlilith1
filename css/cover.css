@@ -212,7 +212,7 @@ html.dragging .ring li {
   }
 
   .ring li {
-    font-size: 20px;
+    font-size: 2vh;
     animation-name: corkscrew-a;
   }
 
