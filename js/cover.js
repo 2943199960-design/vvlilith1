@@ -158,7 +158,7 @@ document.addEventListener("pointermove", (event) => {
     pointer.moved = true;
     document.documentElement.classList.add("dragging");
   }
-  scrub(dy - dx);
+  scrub((phone ? -dy : dy) - dx);
   pointer.x = event.clientX;
   pointer.y = event.clientY;
 });
@@ -176,7 +176,7 @@ window.addEventListener(
   "wheel",
   (event) => {
     event.preventDefault();
-    scrub(event.deltaY);
+    scrub(phone ? -event.deltaY : event.deltaY);
   },
   { passive: false }
 );
