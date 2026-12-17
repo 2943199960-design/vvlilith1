@@ -83,6 +83,9 @@ const hint = document.querySelector(".hint");
 const stagger = 0.5;
 const duration = cycle.length * stagger * 3;
 const phone = window.matchMedia("(max-width: 430px)").matches;
+const phoneMotion = phone || window.matchMedia(
+  "(pointer: coarse) and (max-width: 480px), (pointer: coarse) and (max-height: 480px)"
+).matches;
 const phase = phone ? 0.3 : 0.28;
 const anchor = phone ? cycle.length + 43 : 0;
 
@@ -91,9 +94,12 @@ for (let copy = 0; copy < 3; copy += 1) {
     const li = document.createElement("li");
     li.style.animationDuration = `${duration}s`;
     const slot = copy * cycle.length + index - anchor;
-    li.style.animationDelay = `${-duration * phase + slot * stagger}s`;
+    const delay = -duration * phase + slot * stagger;
+    // Starting in a preceding cycle makes reverse drags seamless at time zero.
+    li.style.animationDelay = `${phoneMotion && delay > 0 ? delay - duration : delay}s`;
 
     if (!item.html) {
+      if (phoneMotion) li.style.animationName = "none";
       ring.appendChild(li);
       return;
     }
@@ -125,61 +131,209 @@ for (let copy = 0; copy < 3; copy += 1) {
   });
 }
 
-function animations() {
-  return [...ring.querySelectorAll("li")]
-    .map((li) => li.getAnimations()[0])
-    .filter(Boolean);
-}
+let suppressClick = false;
 
-function scrub(delta) {
-  const shift = delta * 8;
-  animations().forEach((animation) => {
-    const timing = animation.effect.getTiming().duration;
-    let time = (animation.currentTime || 0) + shift;
-    time = ((time % timing) + timing) % timing;
-    animation.currentTime = time;
+function enablePhoneScroll() {
+  // The native CSS animation owns idle playback. Only seek it while interacting.
+  const loop = duration * 1000;
+  const wrap = (time) => ((time % loop) + loop) % loop;
+  const rows = [...ring.querySelectorAll("li:not(:empty)")];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const decay = 86; // ms
+  const coastTime = 460;
+  const tail = Math.exp(-coastTime / decay);
+  let tracks, msPerPixel;
+  let pointer = null, coast = null, frame = 0, clock = 0;
+  let frozen = false;
+
+  function measure() {
+    // The vertical spans in cover.css are in vh. Perspective is 50vh.
+    const height = 2 * parseFloat(getComputedStyle(ring).perspective) || window.innerHeight;
+    const spans = { "corkscrew-a": 3.254, "corkscrew-b": 3.977, "corkscrew-c": 5.604,
+      "corkscrew-d": 6.508, "corkscrew-e": 7.412 };
+    tracks = rows.map((row) => row.getAnimations()[0]).filter(Boolean);
+    const name = tracks[0]?.animationName;
+    msPerPixel = loop / (height * (spans[name] || 3.254));
+  }
+
+  function freeze() {
+    if (!frozen) {
+      if (!tracks.length) measure();
+      clock = wrap(tracks[0]?.currentTime || 0);
+      document.documentElement.classList.add("dragging");
+      frozen = true;
+    }
+    coast = null;
+  }
+
+  function resume() {
+    document.documentElement.classList.remove("dragging");
+    frozen = false;
+    coast = null;
+  }
+
+  function render(now) {
+    frame = 0;
+    if (!frozen) return;
+    if (coast) {
+      // Integral of an exponential velocity curve ending at exactly 1x.
+      const dt = Math.max(0, now - coast.start);
+      const t = Math.min(dt, coastTime);
+      const mix = (decay * (1 - Math.exp(-t / decay)) - tail * t) / (1 - tail);
+      clock = wrap(coast.origin + dt + (coast.speed - 1) * mix);
+      if (dt >= coastTime) coast = null;
+    }
+    // One shared time. The original per-row CSS delays keep the spiral intact.
+    for (const track of tracks) track.currentTime = clock;
+    if (coast) schedule();
+    else if (!pointer) resume();
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  function down(event) {
+    if (pointer || event.button !== 0 || !event.isPrimary) return;
+    suppressClick = false;
+    // A tap used to stop a fast fling must not open the page underneath.
+    const remaining = coast && (Math.exp(-Math.max(0, performance.now() - coast.start) / decay) - tail) / (1 - tail);
+    const braking = !!coast && Math.abs(coast.speed - 1) * Math.max(0, remaining) > .12 * msPerPixel;
+    freeze();
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, braking,
+      origin: clock, axis: null, offset: 0, stamp: event.timeStamp, speed: 0 };
+  }
+
+  function move(event) {
+    const p = pointer;
+    if (!p || event.pointerId !== p.id) return;
+    const dx = event.clientX - p.x, dy = event.clientY - p.y;
+    if (!p.axis) {
+      if (Math.hypot(dx, dy) < 6) return;
+      p.axis = Math.abs(dx) > Math.abs(dy) * 1.4 ? "x" : "y";
+      // Discard the first few pixels of tap slop only once, not on reversals.
+      p.slop = 4 * Math.sign(p.axis === "y" ? dy : dx);
+    }
+    // Absolute displacement keeps every input sample, even on a busy frame.
+    const offset = (p.axis === "y" ? dy : dx) - p.slop;
+    if (offset === p.offset) return;
+    const dt = Math.max(1, event.timeStamp - p.stamp);
+    const speed = (offset - p.offset) / dt;
+    p.speed += (speed - p.speed) * (1 - Math.exp(-dt / 36));
+    p.offset = offset;
+    p.stamp = event.timeStamp;
+    clock = wrap(p.origin - offset * msPerPixel);
+    schedule();
+  }
+
+  function up(event) {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const cancelled = event.type === "pointercancel";
+    if (!cancelled) move(event);
+    const p = pointer;
+    pointer = null;
+    suppressClick = cancelled || !!p.axis || p.braking;
+    if (!cancelled && p.axis && !reduced.matches) {
+      const idle = Math.max(0, event.timeStamp - p.stamp);
+      const speed = idle > 90 ? 0 : p.speed * Math.exp(-idle / 42);
+      coast = { start: performance.now(), origin: clock,
+        speed: -Math.max(-2.2, Math.min(2.2, speed)) * msPerPixel };
+    }
+    schedule();
+  }
+
+  function interrupt() {
+    if (!frozen) return;
+    if (pointer) suppressClick = true;
+    pointer = null;
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    coast = null;
+    render(performance.now());
+  }
+
+  ring.style.touchAction = "none";
+  measure();
+  document.addEventListener("pointerdown", down);
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerup", up);
+  document.addEventListener("pointercancel", up);
+  window.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || pointer) return;
+    event.preventDefault();
+    freeze();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+    clock = wrap(clock - event.deltaY * unit * msPerPixel);
+    schedule();
+  }, { passive: false });
+  window.addEventListener("resize", () => {
+    interrupt();
+    measure();
+  });
+  window.addEventListener("blur", interrupt);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) interrupt();
   });
 }
 
-let pointer = null;
-let suppressClick = false;
-
-document.addEventListener("pointerdown", (event) => {
-  if (event.button !== 0) return;
-  pointer = { x: event.clientX, y: event.clientY, moved: false };
-});
-
-document.addEventListener("pointermove", (event) => {
-  if (!pointer) return;
-  const dx = event.clientX - pointer.x;
-  const dy = event.clientY - pointer.y;
-  if (!pointer.moved) {
-    if (Math.hypot(dx, dy) < 8) return;
-    pointer.moved = true;
-    document.documentElement.classList.add("dragging");
+if (phoneMotion) {
+  enablePhoneScroll();
+} else {
+  function animations() {
+    return [...ring.querySelectorAll("li")]
+      .map((li) => li.getAnimations()[0])
+      .filter(Boolean);
   }
-  scrub((phone ? -dy : dy) - dx);
-  pointer.x = event.clientX;
-  pointer.y = event.clientY;
-});
 
-function releasePointer() {
-  suppressClick = Boolean(pointer && pointer.moved);
-  pointer = null;
-  document.documentElement.classList.remove("dragging");
+  function scrub(delta) {
+    const shift = delta * 8;
+    animations().forEach((animation) => {
+      const timing = animation.effect.getTiming().duration;
+      let time = (animation.currentTime || 0) + shift;
+      time = ((time % timing) + timing) % timing;
+      animation.currentTime = time;
+    });
+  }
+
+  let pointer = null;
+
+  document.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    pointer = { x: event.clientX, y: event.clientY, moved: false };
+  });
+
+  document.addEventListener("pointermove", (event) => {
+    if (!pointer) return;
+    const dx = event.clientX - pointer.x;
+    const dy = event.clientY - pointer.y;
+    if (!pointer.moved) {
+      if (Math.hypot(dx, dy) < 8) return;
+      pointer.moved = true;
+      document.documentElement.classList.add("dragging");
+    }
+    scrub((phone ? -dy : dy) - dx);
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+  });
+
+  function releasePointer() {
+    suppressClick = Boolean(pointer && pointer.moved);
+    pointer = null;
+    document.documentElement.classList.remove("dragging");
+  }
+
+  document.addEventListener("pointerup", releasePointer);
+  document.addEventListener("pointercancel", releasePointer);
+
+  window.addEventListener(
+    "wheel",
+    (event) => {
+      event.preventDefault();
+      scrub(phone ? -event.deltaY : event.deltaY);
+    },
+    { passive: false }
+  );
 }
-
-document.addEventListener("pointerup", releasePointer);
-document.addEventListener("pointercancel", releasePointer);
-
-window.addEventListener(
-  "wheel",
-  (event) => {
-    event.preventDefault();
-    scrub(phone ? -event.deltaY : event.deltaY);
-  },
-  { passive: false }
-);
 
 function paired(hit) {
   if (hit.dataset.sync) return [...ring.querySelectorAll(`[data-sync="${hit.dataset.sync}"]`)];
