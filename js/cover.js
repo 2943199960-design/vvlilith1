@@ -99,7 +99,7 @@ for (let copy = 0; copy < 3; copy += 1) {
     li.style.animationDelay = `${phoneMotion && delay > 0 ? delay - duration : delay}s`;
 
     if (!item.html) {
-      if (phoneMotion) li.style.animationName = "none";
+      li.style.animationName = "none";
       ring.appendChild(li);
       return;
     }
@@ -145,6 +145,17 @@ function enablePhoneScroll() {
   let tracks, msPerPixel;
   let pointer = null, coast = null, frame = 0, clock = 0;
   let frozen = false;
+  let pressed = [];
+
+  function clearPress() {
+    for (const node of pressed) node.classList.remove("is-pressed");
+    pressed = [];
+  }
+
+  function clearSelection() {
+    clearPress();
+    ring.querySelectorAll(".focused").forEach((node) => node.classList.remove("focused"));
+  }
 
   function measure() {
     // The vertical spans in cover.css are in vh. Perspective is 50vh.
@@ -202,6 +213,14 @@ function enablePhoneScroll() {
     freeze();
     pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, braking,
       origin: clock, axis: null, offset: 0, stamp: event.timeStamp, speed: 0 };
+    if (!braking) {
+      const hit = event.target.closest(".hit") || event.target.closest(".mail");
+      if (hit) {
+        clearSelection();
+        pressed = paired(hit);
+        for (const node of pressed) node.classList.add("is-pressed");
+      }
+    }
   }
 
   function move(event) {
@@ -210,6 +229,7 @@ function enablePhoneScroll() {
     const dx = event.clientX - p.x, dy = event.clientY - p.y;
     if (!p.axis) {
       if (Math.hypot(dx, dy) < 6) return;
+      clearPress();
       p.axis = Math.abs(dx) > Math.abs(dy) * 1.4 ? "x" : "y";
       // Discard the first few pixels of tap slop only once, not on reversals.
       p.slop = 4 * Math.sign(p.axis === "y" ? dy : dx);
@@ -232,7 +252,13 @@ function enablePhoneScroll() {
     if (!cancelled) move(event);
     const p = pointer;
     pointer = null;
+    clearPress();
     suppressClick = cancelled || !!p.axis || p.braking;
+    // A stationary tap needs no per-row seek. CSS can resume from its paused time.
+    if (!p.axis && !frame) {
+      resume();
+      return;
+    }
     if (!cancelled && p.axis && !reduced.matches) {
       const idle = Math.max(0, event.timeStamp - p.stamp);
       const speed = idle > 90 ? 0 : p.speed * Math.exp(-idle / 42);
@@ -243,6 +269,7 @@ function enablePhoneScroll() {
   }
 
   function interrupt() {
+    clearPress();
     if (!frozen) return;
     if (pointer) suppressClick = true;
     pointer = null;
@@ -252,6 +279,12 @@ function enablePhoneScroll() {
     render(performance.now());
   }
 
+  ring.classList.add("phone-taps");
+  // Load the small embedded face before the first tap, without delaying navigation.
+  if (document.fonts) document.fonts.load('400 16px "MiSans Tap"').catch(() => {});
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) clearSelection();
+  });
   ring.style.touchAction = "none";
   measure();
   document.addEventListener("pointerdown", down);
@@ -279,20 +312,26 @@ function enablePhoneScroll() {
 if (phoneMotion) {
   enablePhoneScroll();
 } else {
-  function animations() {
-    return [...ring.querySelectorAll("li")]
-      .map((li) => li.getAnimations()[0])
-      .filter(Boolean);
+  // CSS delays encode the spacing. Only the shared playback clock changes.
+  const loop = duration * 1000;
+  const rows = [...ring.querySelectorAll("li:not(:empty)")];
+  let tracks = null, frame = 0, shift = 0;
+  window.addEventListener("resize", () => { tracks = null; });
+
+  function applyScrub() {
+    frame = 0;
+    if (!tracks?.length) {
+      tracks = rows.map((row) => row.getAnimations()[0]).filter(Boolean);
+    }
+    const t = (tracks[0]?.currentTime || 0) + shift;
+    shift = 0;
+    const time = ((t % loop) + loop) % loop;
+    for (const track of tracks) track.currentTime = time;
   }
 
   function scrub(delta) {
-    const shift = delta * 8;
-    animations().forEach((animation) => {
-      const timing = animation.effect.getTiming().duration;
-      let time = (animation.currentTime || 0) + shift;
-      time = ((time % timing) + timing) % timing;
-      animation.currentTime = time;
-    });
+    shift += delta * 8;
+    if (!frame) frame = requestAnimationFrame(applyScrub);
   }
 
   let pointer = null;
@@ -360,6 +399,10 @@ ring.addEventListener("pointerout", (event) => {
 
 function focusGroup(hit) {
   ring.querySelectorAll(".focused").forEach((node) => node.classList.remove("focused"));
+  if (phoneMotion) {
+    paired(hit).forEach((node) => node.classList.add("focused"));
+    return;
+  }
   if (hit.dataset.group) {
     ring.querySelectorAll(`[data-group="${hit.dataset.group}"]`).forEach((node) => {
       node.classList.add("focused");
@@ -390,7 +433,7 @@ ring.addEventListener("click", (event) => {
     if (!href) return;
     window.setTimeout(() => {
       window.location.href = href;
-    }, 220);
+    }, 110);
     return;
   }
   if (phone && !event.target.closest("a")) {

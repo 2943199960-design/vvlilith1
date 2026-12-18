@@ -1,13 +1,6 @@
-@font-face {
-  font-family: "MiSans";
-  src: url("../fonts/MiSans-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 :root { --edge: 120px; --gutter: 24px; --blue: #3366ff; --muted: #9a9a9a; }
 html, body { margin: 0; min-height: 100%; background: #fff; }
-body { color: var(--blue); font-family: "MiSans", sans-serif; font-size: 24px; line-height: 1.2; -webkit-font-smoothing: antialiased; }
+body { color: var(--blue); font-family: "MiSans Tap", sans-serif; font-size: 24px; line-height: 1.2; -webkit-font-smoothing: antialiased; }
 .bar {
   display: flex;
   flex-wrap: nowrap;
