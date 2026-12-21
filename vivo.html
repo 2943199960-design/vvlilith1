@@ -4,8 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>vivo — 陈婉雯</title>
-    <link rel="stylesheet" href="css/phone-misans.css?v=ui2" />
+    <link rel="preload" href="assets/vivo/ui-bold.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 768px)" />
+    <link rel="stylesheet" href="css/phone-misans.css?v=ui2" media="(max-width: 767.98px)" />
     <link rel="stylesheet" href="css/work.css?v=speed-1" />
+    <link rel="stylesheet" href="css/vivo.css?v=1" />
   </head>
   <body>
     <header class="bar">
@@ -16,7 +18,85 @@
         <button type="button" data-tab="ai">AI工作台设计</button>
       </nav>
     </header>
-    <main class="stage"></main>
+    <header class="vivo-head">
+      <a href="index.html" class="vivo-home">vvlilith1-Worl，info</a>
+      <div>vivo 实习期相关设计需求</div>
+      <details class="vivo-index">
+        <summary aria-label="作品目录">
+          <span class="vivo-reel" aria-live="polite" aria-atomic="true"><span>index</span></span>
+        </summary>
+        <nav aria-label="章节跳转"></nav>
+      </details>
+    </header>
+
+    <main class="stage">
+      <div class="vivo-story">
+        <!-- Each data-index starts a chapter. Keep id values unique for shared links. -->
+        <section id="overview" data-index="index" aria-labelledby="company-name">
+          <div class="vivo-cover" role="img" aria-label="vivo S70 系列，4K 闪光原相机"></div>
+          <div class="vivo-intro">
+            <aside>
+              <h2>精选作品</h2>
+              <ol>
+                <li><a href="#s70">S70 全渠道商品视觉设计</a></li>
+                <li>业务工作台处理效率工具</li>
+                <li>IoT 产品提销交互设计</li>
+                <li>Y600 礼赠功能UI改版</li>
+              </ol>
+            </aside>
+            <div>
+              <h1 id="company-name">vivo 维沃移动通信有限公司</h1>
+              <p>2026 年，我加入 vivo 线上业务平台中心，参与 S70 系列的电商视觉设计。我的工作从梳理上一代机型的购机调研开始，延伸到主视觉的构图、色彩和不同渠道的应用。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="s70" data-index="01 S70 主kv商品视觉设计" aria-labelledby="s70-name">
+          <div class="vivo-cover" aria-hidden="true"></div>
+          <div class="vivo-note">
+            <span>(01)</span>
+            <h2 id="s70-name">S70 全渠道商品视觉创意设计——如何让用户在看到人像的第一眼，也注意到 S70 的外观？</h2>
+          </div>
+          <div class="vivo-pair">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/vivo/poster-a.webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="vivo S70 系列户外灯箱海报" width="750" height="560" loading="lazy" decoding="async" />
+            </picture>
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/vivo/poster-b.webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width="750" height="560" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+        </section>
+
+        <section id="findings" data-index="1.1 我的发现" aria-label="我的发现">
+          <div class="vivo-note">
+            <span>(1.1)</span>
+            <p>在组织视觉创意时，团队对上一代的购机驱动因素进行新一轮的数据测试，得出S60的核心驱动因素是外观，因此继而深入拆解产品的外观，通过视觉元素继续放大产品的核心竞争力，以此成为主kv的基础风格定调</p>
+          </div>
+          <div class="vivo-board">
+            <h2>购机需求调研</h2>
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/vivo/survey.webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="受访者选择外观的比例为 S60 元气版 47%，S60 48%。" width="900" height="341" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <div class="vivo-board">
+            <h2>设计方向</h2>
+            <!-- Add the design direction artwork here. -->
+          </div>
+        </section>
+
+        <section id="mood" data-index="1.2 情绪版" aria-label="情绪版">
+          <div class="vivo-note">
+            <span>(1.2)</span>
+            <p>情绪版以浅蓝色、白色和自然光为主。浅蓝的天空与衣服连成一片，衬出白色机身的轮廓。人物回头看向镜头，手机贴近脸侧，让视线从面部自然移向机身和镜头模组。</p>
+          </div>
+          <div class="vivo-mood"><!-- Add the mood board artwork here. --></div>
+        </section>
+      </div>
+    </main>
     <script src="js/work.js"></script>
+    <script src="js/vivo.js?v=1"></script>
   </body>
 </html>
