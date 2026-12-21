@@ -65,6 +65,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     height: 19px;
+    text-align: right;
     /* Keep the 112px frame. Long labels grow into unused space on the left. */
     clip-path: inset(-1px 0 -2px -144px);
   }
@@ -73,6 +74,7 @@
     justify-self: end;
     width: max-content;
     min-width: 100%;
+    text-align: right;
   }
   .vivo-index nav {
     position: absolute;
@@ -130,5 +132,15 @@
   .vivo-board + .vivo-board { margin-top: 1.5873vw; }
   .vivo-board h2 { padding-top: 6.74603vw; font-weight: 700; }
   .vivo-board picture { position: absolute; bottom: 0; left: 50%; width: 59.52381%; transform: translateX(-50%); }
+  .vivo-survey-video {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 100%;
+    height: auto;
+    transform: translateX(-50%);
+    display: block;
+    background: var(--paper);
+  }
   .vivo-mood { background: var(--paper); aspect-ratio: 1512 / 871; }
 }

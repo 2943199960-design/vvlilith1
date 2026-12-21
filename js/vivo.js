@@ -92,4 +92,32 @@
   }
   if (document.fonts) document.fonts.ready.then(measure);
   measure();
+
+  const survey = document.querySelector(".vivo-survey-video");
+  if (survey) {
+    const playSurvey = () => {
+      if (!desktop.matches || reduced.matches) return;
+      survey.loop = true;
+      survey.play().catch(() => {});
+    };
+    survey.addEventListener("click", () => {
+      if (!desktop.matches) return;
+      survey.currentTime = 0;
+      playSurvey();
+    });
+    if (reduced.matches) {
+      survey.addEventListener("loadedmetadata", () => {
+        if (survey.duration) survey.currentTime = Math.max(0, survey.duration - 0.05);
+      }, { once: true });
+    } else if ("IntersectionObserver" in window) {
+      const surveyObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.15)) {
+          playSurvey();
+        }
+      }, { threshold: [0.15] });
+      surveyObserver.observe(survey);
+    } else {
+      playSurvey();
+    }
+  }
 })();

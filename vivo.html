@@ -7,7 +7,7 @@
     <link rel="preload" href="assets/vivo/ui-bold.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 768px)" />
     <link rel="stylesheet" href="css/phone-misans.css?v=ui2" media="(max-width: 767.98px)" />
     <link rel="stylesheet" href="css/work.css?v=speed-1" />
-    <link rel="stylesheet" href="css/vivo.css?v=1" />
+    <link rel="stylesheet" href="css/vivo.css?v=survey-loop" />
   </head>
   <body>
     <header class="bar">
@@ -76,10 +76,9 @@
           </div>
           <div class="vivo-board">
             <h2>购机需求调研</h2>
-            <picture>
-              <source media="(min-width: 768px)" srcset="assets/vivo/survey.webp" />
-              <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="受访者选择外观的比例为 S60 元气版 47%，S60 48%。" width="900" height="341" loading="lazy" decoding="async" />
-            </picture>
+            <video class="vivo-survey-video" muted loop playsinline preload="metadata" poster="assets/vivo/survey-poster.jpg" width="3840" height="972" aria-label="受访者选择外观的比例为 S60 元气版 47%，S60 48%。">
+              <source src="assets/vivo/survey.mp4" type="video/mp4" />
+            </video>
           </div>
           <div class="vivo-board">
             <h2>设计方向</h2>
@@ -97,6 +96,6 @@
       </div>
     </main>
     <script src="js/work.js"></script>
-    <script src="js/vivo.js?v=1"></script>
+    <script src="js/vivo.js?v=survey-loop"></script>
   </body>
 </html>
