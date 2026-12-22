@@ -49,4 +49,11 @@
     font-size: var(--research-body);
   }
   .research .vivo-story { padding-bottom: var(--pad); }
+  .research .hirabbit-roles-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1512 / 684;
+    background: #f9f9f9;
+  }
 }
