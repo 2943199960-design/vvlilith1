@@ -1,7 +1,7 @@
 /* Hi Rabbit · desktop only. MiSans license in ../assets/hirabbit/MiSans-license.txt */
 @font-face {
   font-family: "HiRabbit MiSans";
-  src: url("../assets/hirabbit/ui-regular.woff2") format("woff2");
+  src: url("../assets/hirabbit/ui-regular.woff2?v=stories-1") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -22,6 +22,7 @@
   .research {
     font-family: "HiRabbit MiSans", "PingFang SC", sans-serif;
     --pad: 122px;
+    --copy-gap: 44px;
     --research-body: clamp(15px, 1.32275vw, 26px);
   }
 
@@ -38,16 +39,13 @@
     min-height: 0;
     padding-block: var(--pad);
   }
-  .research .vivo-intro p {
+  .research .vivo-intro p,
+  .research .solution-copy {
     font-size: var(--research-body);
-    margin-top: 12px;
+    margin-top: var(--copy-gap);
   }
   .research .vivo-note > span { padding-top: 0.25em; }
   .research .vivo-note h3 { margin: 0; font: inherit; }
-  .research .solution-copy {
-    margin-top: 32px;
-    font-size: var(--research-body);
-  }
   .research .vivo-story { padding-bottom: var(--pad); }
   .research .hirabbit-roles-video {
     display: block;
