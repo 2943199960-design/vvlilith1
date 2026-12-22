@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>本科 — 陈婉雯</title>
-    <link rel="preload" href="assets/vivo/ui-bold.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 768px)" />
+    <title>研究型项目案例 — 陈婉雯</title>
+    <link rel="preload" href="assets/hirabbit/ui-bold.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 768px)" />
     <link rel="stylesheet" href="css/phone-misans.css?v=ui2" media="(max-width: 767.98px)" />
     <link rel="stylesheet" href="css/work.css?v=speed-1" />
     <link rel="stylesheet" href="css/vivo.css?v=survey-loop" />
+    <link rel="stylesheet" href="css/hirabbit.css?v=1" media="(min-width: 768px)" />
   </head>
-  <body>
+  <body class="research">
     <header class="bar">
       <a class="period" href="index.html">本科</a>
       <nav class="tabs" aria-label="本科">
@@ -19,7 +20,7 @@
       </nav>
     </header>
     <header class="vivo-head">
-      <a href="index.html" class="vivo-home">vvlilith1-Worl，info</a>
+      <a href="index.html" class="vivo-home">vvlilith1-Work，info</a>
       <div>研究型项目案例</div>
       <details class="vivo-index">
         <summary aria-label="作品目录">
@@ -30,7 +31,68 @@
     </header>
     <main class="stage">
       <div class="vivo-story">
-        <section id="overview" data-index="index" aria-label="index"></section>
+        <section id="overview" data-index="index" aria-labelledby="research-title">
+          <!-- 为开场动画保留 1512 × 848 白色画幅，后续只需替换此容器内部。 -->
+          <div class="research-opening" aria-hidden="true"></div>
+          <div class="vivo-intro">
+            <aside aria-labelledby="featured">
+              <h2 id="featured">精选作品</h2>
+              <ol>
+                <li><a href="#hirabbit">hi rabbit 人文性旅行平台</a></li>
+                <li>UGo鱼灯AI音乐创作平台</li>
+                <li>约会匹配功能研究与改版</li>
+                <li>一年级加减法练习玩具设计</li>
+              </ol>
+            </aside>
+            <div>
+              <h1 id="research-title">广州美术学院</h1>
+              <p>2021 年，我进入广州美术学院学习交互设计。这里收录了本科期间的四个项目，分别探索如何在旅行中结识当地人、用鱼灯创作音乐、改善约会匹配体验，以及让孩子在游戏中练习加减法。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 共用站内滚动目录。每个 data-index 标记一个章节的起点。 -->
+        <article aria-labelledby="hirabbit-title">
+          <section id="hirabbit" data-index="01 HI,RABBIT 旅兔" aria-labelledby="hirabbit-title">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/hirabbit/overview.webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1512" height="848" alt="旅兔的启动页、旅行故事和当地人推荐界面" loading="lazy" decoding="async" />
+            </picture>
+            <div class="vivo-note">
+              <span>(01)</span>
+              <h2 id="hirabbit-title">HI,RABBIT旅兔——是一个“为当代年轻旅行者找到志同道合的当地人”的旅行平台。</h2>
+            </div>
+            <picture>
+              <source media="(min-width: 768px)" sizes="100vw" srcset="assets/hirabbit/billboard.webp 1512w, assets/hirabbit/billboard@2x.webp 3024w" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1512" height="560" alt="旅兔户外海报展示了从浏览故事到切换身份的界面" loading="lazy" decoding="async" />
+            </picture>
+          </section>
+
+          <section id="strategy" data-index="1.1 设计背景与设计策略" aria-label="设计背景与设计策略">
+            <div class="vivo-note">
+              <span>(1.1)</span>
+              <p>年轻旅行者渴望深入体验在地文化，但现有旅行平台以交易服务为主，缺乏与当地人建立连接的渠道与信任保障。那么我们该如何通过设计、为用户建立这样的连接与保障呢？</p>
+            </div>
+            <picture>
+              <source media="(min-width: 768px)" sizes="100vw" srcset="assets/hirabbit/strategy.webp 1512w, assets/hirabbit/strategy@2x.webp 3024w" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1512" height="1559" alt="旅兔的两项设计策略。通过故事集、便利贴与一人两角的找人模式建立连接，通过费用透明、分阶段支付和平台仲裁保障双方权益。" loading="lazy" decoding="async" />
+            </picture>
+          </section>
+
+          <section id="solution" data-index="1.2 设计方案" aria-labelledby="solution-title">
+            <div class="vivo-note">
+              <span>(1.2)</span>
+              <div>
+                <h3 id="solution-title">创建一个“一人两角”的模式</h3>
+                <p class="solution-copy">针对单一旅行身份无法覆盖熟悉与陌生双场景的困难，采用一键切换双向身份模式，使用户在熟悉城市创造价值、在陌生城市收获体验，从而打破出行周期局限，提升持续活跃度。</p>
+              </div>
+            </div>
+            <picture>
+              <source media="(min-width: 768px)" sizes="100vw" srcset="assets/hirabbit/roles.webp 1512w, assets/hirabbit/roles@2x.webp 3024w" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1512" height="947" alt="在个人主页一键切换需求方和提供方身份的操作示意" loading="lazy" decoding="async" />
+            </picture>
+          </section>
+        </article>
       </div>
     </main>
     <script src="js/work.js"></script>
