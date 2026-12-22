@@ -91,6 +91,35 @@
     aspect-ratio: 1512 / 848;
     background: #f2f2f2 url("../assets/vivo/s70.webp") center / cover no-repeat;
   }
+  /* Keep the same 1512 × 848 space before the artwork loads. */
+  #overview > .vivo-opening {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+  }
+  #overview > .vivo-opening::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 81.01587%;
+    aspect-ratio: 839 / 471;
+    border-radius: 3.814% / 6.794%;
+    background: #f2f2f2 url("../assets/vivo/opening/main.webp") center / 101.1% 101.1% no-repeat;
+  }
+  #overview > .vivo-opening canvas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  #overview > .vivo-opening canvas:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
   .vivo-intro {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
