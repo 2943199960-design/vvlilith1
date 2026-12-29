@@ -21,8 +21,9 @@
 @media (min-width: 768px) {
   .research {
     font-family: "HiRabbit MiSans", "PingFang SC", sans-serif;
-    --pad: 122px;
-    --copy-gap: 44px;
+    --block-gap: 122px;
+    --copy-gap: 24px;
+    --media-gap: 96px;
     --research-body: clamp(15px, 1.32275vw, 26px);
   }
 
@@ -32,13 +33,13 @@
     background: #fff;
   }
 
-  /* The shared layout supplies --pad on both sides of each text block.
-     No additional margins or min-height between the text and the artwork. */
+  /* Keep the description close to its artwork and separate successive blocks. */
   .research .vivo-intro,
   .research .vivo-note {
     min-height: 0;
-    padding-block: var(--pad);
+    padding-block: var(--block-gap) var(--media-gap);
   }
+  .research .vivo-intro { padding-bottom: var(--block-gap); }
   .research .vivo-intro p,
   .research .solution-copy {
     font-size: var(--research-body);
@@ -46,7 +47,7 @@
   }
   .research .vivo-note > span { padding-top: 0.25em; }
   .research .vivo-note h3 { margin: 0; font: inherit; }
-  .research .vivo-story { padding-bottom: var(--pad); }
+  .research .vivo-story { padding-bottom: var(--block-gap); }
   .research .hirabbit-roles-video {
     display: block;
     width: 100%;
