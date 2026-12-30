@@ -1,50 +1,58 @@
+// Use the same inline, silent loop for both case-study films.
 (() => {
-  const video = document.querySelector(".hirabbit-roles-video");
-  if (!video) return;
-
   const desktop = matchMedia("(min-width: 768px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const source = "assets/hirabbit/roles.mp4";
+  const films = document.querySelectorAll(".research video[data-src]");
 
-  const play = () => {
-    if (!desktop.matches || reduced.matches) return;
-    video.loop = true;
-    video.play().catch(() => {});
-  };
+  films.forEach((video) => {
+    const { src, uhd, poster, still } = video.dataset;
+    let visible = !("IntersectionObserver" in window);
+    let fallback = false;
 
-  const sync = () => {
-    if (!desktop.matches) {
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-      return;
-    }
-    if (video.getAttribute("src") !== source) {
-      video.src = source;
-    }
-    if (reduced.matches) {
-      const hold = () => {
-        if (video.duration) video.currentTime = Math.max(0, video.duration - 0.05);
-      };
-      if (video.readyState >= 1) hold();
-      else video.addEventListener("loadedmetadata", hold, { once: true });
-      return;
-    }
-    play();
-  };
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.15)) {
-        sync();
-      } else {
+    function sync() {
+      if (!desktop.matches || reduced.matches) {
         video.pause();
+        if (video.hasAttribute("src")) {
+          video.removeAttribute("src");
+          video.load();
+        }
+        if (desktop.matches) video.poster = still;
+        else video.removeAttribute("poster");
+        return;
       }
-    }, { threshold: [0.15] }).observe(video);
-  } else {
-    sync();
-  }
+      if (video.getAttribute("poster") !== poster) video.poster = poster;
+      if (!visible || document.hidden) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute("src")) {
+        const wide = video.clientWidth * window.devicePixelRatio > 2016;
+        video.src = uhd && wide && !fallback ? uhd : src;
+      }
+      if (video.paused) video.play().catch(() => {
+        // Keep an informative still if autoplay is unavailable.
+        if (video.paused && !video.currentTime && visible && desktop.matches) video.poster = still;
+      });
+    }
 
-  desktop.addEventListener("change", sync);
-  reduced.addEventListener("change", sync);
+    video.addEventListener("error", () => {
+      if (uhd && video.getAttribute("src") === uhd) {
+        fallback = true;
+        video.removeAttribute("src");
+        sync();
+      } else if (desktop.matches) {
+        video.poster = still;
+      }
+    });
+    if (!visible) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+        sync();
+      }, { threshold: 0.15 }).observe(video);
+    }
+    desktop.addEventListener("change", sync);
+    reduced.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+  });
 })();

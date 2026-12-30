@@ -1,13 +1,13 @@
 /* Hi Rabbit · desktop only. MiSans license in ../assets/hirabbit/MiSans-license.txt */
 @font-face {
   font-family: "HiRabbit MiSans";
-  src: url("../assets/hirabbit/ui-regular.woff2?v=stories-1") format("woff2");
+  src: url("../assets/hirabbit/ui-regular.woff2?v=journey-1") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "HiRabbit MiSans";
-  src: url("../assets/hirabbit/ui-bold.woff2") format("woff2");
+  src: url("../assets/hirabbit/ui-bold.woff2?v=journey-1") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -47,12 +47,33 @@
   }
   .research .vivo-note > span { padding-top: 0.25em; }
   .research .vivo-note h3 { margin: 0; font: inherit; }
-  .research .vivo-story { padding-bottom: var(--block-gap); }
-  .research .hirabbit-roles-video {
+  .research .hirabbit-roles-video,
+  .research .hirabbit-safety-video {
     display: block;
     width: 100%;
     height: auto;
+    object-fit: contain;
+  }
+  .research .hirabbit-roles-video {
     aspect-ratio: 1512 / 684;
     background: #f9f9f9;
   }
+  .research .hirabbit-safety-video {
+    aspect-ratio: 1512 / 885;
+    background: #fff;
+  }
+  #journey-safety h3 { text-wrap: balance; }
+  .research-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--copy-gap);
+    padding: var(--page-edge);
+    border-top: 1px solid #dedede;
+  }
+  .research-footer .research-next {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .research-footer a:hover { text-decoration: underline; }
 }
